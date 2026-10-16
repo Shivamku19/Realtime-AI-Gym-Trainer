@@ -13,7 +13,17 @@
   <strong>An intelligent personal fitness assistant combining 33-point computer vision skeletal tracking with ultra-low latency Groq LLM voice coaching.</strong>
 </p>
 
+<p align="center">
+  <a href="https://myrealtime-ai-gym-trainer.streamlit.app/" target="_blank">
+    <img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open in Streamlit">
+  </a>
+</p>
+
 </div>
+
+---
+
+> 🚀 **Live Demo:** Experience FitPulse AI live in your browser at **[myrealtime-ai-gym-trainer.streamlit.app](https://myrealtime-ai-gym-trainer.streamlit.app/)**
 
 ---
 
@@ -171,6 +181,14 @@ streamlit run main.py
 2. Enter your athlete username to load your profile.
 3. Select your target exercise, sets, and reps from the sidebar.
 4. Click **Start Workout**, allow webcam access, and begin training!
+
+---
+
+## 🌐 Live Deployment
+
+FitPulse AI is actively deployed on Streamlit Community Cloud:
+
+👉 **[Launch Live App — myrealtime-ai-gym-trainer.streamlit.app](https://myrealtime-ai-gym-trainer.streamlit.app/)**
 
 ---
 
