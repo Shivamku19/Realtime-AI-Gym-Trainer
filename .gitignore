@@ -1,22 +1,37 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-# Virtual environment
+# Virtual Environments
 venv/
+env/
+.venv/
+ENV/
 
+# Environment Variables & Secrets
 .env
+.env.local
+.streamlit/secrets.toml
 
+# Database & Local Data
+*.db
+*.sqlite
+*.sqlite3
+data.db
 
-# Database
-GYM_TRAINER/data.db
-
-# Logs
+# Logs & Temporary Files
 *.log
+*.tmp
+.cache/
 
-
-# OS files
+# Operating System files
 .DS_Store
 Thumbs.db
+desktop.ini
 
-*.db
+# IDE & Editor folders
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
