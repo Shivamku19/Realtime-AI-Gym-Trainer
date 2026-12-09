@@ -147,7 +147,7 @@ def main():
             if st.session_state.get("last_summary"):
                 st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
                 if st.button("📊 View Last Scorecard", use_container_width=True, key="sidebar_view_scorecard_btn"):
-                    render_scorecard_modal(st.session_state.last_summary)
+                    st.session_state.show_scorecard = True
         else:
             exercise = st.session_state.get("exercise_type")
             sets = st.session_state.get("target_sets")

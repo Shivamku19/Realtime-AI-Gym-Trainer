@@ -175,7 +175,11 @@ def finish_analytics() -> dict:
     return summary
 
 
-@st.dialog("🏆 Workout Performance Scorecard", width="large")
+def _on_scorecard_dismiss():
+    st.session_state.show_scorecard = False
+
+
+@st.dialog("🏆 Workout Performance Scorecard", width="large", on_dismiss=_on_scorecard_dismiss)
 def render_scorecard_modal(summary: dict):
     """Renders a rich, interactive scorecard dialog."""
     if not summary:
@@ -351,22 +355,24 @@ def render_scorecard_modal(summary: dict):
 
     with col_dl:
         json_report = json.dumps(summary, indent=2)
-        filename = f"gym_coach_{summary['exercise'].lower().replace(' ', '_')}_{int(time.time())}.json"
+        completed_slug = str(summary.get("completed_at", "")).replace(":", "-").replace(" ", "_") or "report"
+        filename = f"gym_coach_{summary['exercise'].lower().replace(' ', '_')}_{completed_slug}.json"
         st.download_button(
             label="📥 Download JSON",
             data=json_report,
             file_name=filename,
             mime="application/json",
             use_container_width=True,
+            key="scorecard_download_json_btn",
         )
 
     with col_next:
-        if st.button("Next Workout ➔", use_container_width=True, type="primary"):
+        if st.button("Next Workout ➔", use_container_width=True, type="primary", key="scorecard_next_workout_btn"):
             st.session_state.show_scorecard = False
             st.rerun()
 
     with col_home:
-        if st.button("🏠 Exit to Home", use_container_width=True):
+        if st.button("🏠 Exit to Home", use_container_width=True, key="scorecard_exit_home_btn"):
             st.session_state.user_id = None
             st.session_state.username = None
             st.session_state.workout_started = False
@@ -430,7 +436,7 @@ def render_inline_scorecard_banner(summary: dict):
     col_btn1, col_btn2, _ = st.columns([1.3, 1.2, 1.5])
     with col_btn1:
         if st.button("🔍 Open Full Scorecard", key="inline_open_scorecard_btn", use_container_width=True):
-            render_scorecard_modal(summary)
+            st.session_state.show_scorecard = True
     with col_btn2:
         if st.button("🏠 Exit to Landing Page", key="inline_exit_home_btn", use_container_width=True):
             st.session_state.user_id = None
