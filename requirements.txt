@@ -1,6 +1,5 @@
-streamlit>=1.40.0
-streamlit-webrtc==0.47.1
-tornado==6.2
+streamlit>=1.51.0
+streamlit-webrtc>=0.79.1
 numpy==1.26.4
 mediapipe==0.10.35
 opencv-python-headless==4.8.0.76
