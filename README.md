@@ -7,7 +7,8 @@
 ![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.40+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq%20Cloud-Ultra--Fast%20LLM-F55036?style=for-the-badge&logo=fastapi&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+[![CI](https://github.com/Shivamku19/Realtime-AI-Gym-Trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/Shivamku19/Realtime-AI-Gym-Trainer/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
 
 <p align="center">
   <strong>An intelligent personal fitness assistant combining 33-point computer vision skeletal tracking with ultra-low latency Groq LLM voice coaching.</strong>
@@ -201,6 +202,14 @@ FitPulse AI is actively deployed on Streamlit Community Cloud:
 - **[Groq Cloud](https://groq.com/):** High-speed LLM inference for live verbal coaching.
 - **[gTTS](https://gtts.readthedocs.io/):** Google Text-to-Speech audio synthesis.
 - **[SQLite3](https://sqlite.org/):** Zero-configuration local database for workout history.
+
+---
+
+## 🧪 Running Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ---
 
